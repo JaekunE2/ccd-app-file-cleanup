@@ -1,0 +1,24 @@
+{
+  "id": "hub-cleanup",
+  "name": "File cleanup",
+  "description": "Duplicates / old versions in the folders you choose -> 2-stage trash inside those folders, approvals before anything irreversible",
+  "apiVersion": 1,
+  "requires": {
+    "ccd": ">=1.0.0"
+  },
+  "legacyApi": [
+    "/api/cleanup"
+  ],
+  "server": "server.js",
+  "scripts": [
+    "ui.js"
+  ],
+  "routes": [
+    "/api/plugins/hub-cleanup",
+    "/api/plugins/hub-cleanup/run",
+    "/api/plugins/hub-cleanup/approve",
+    "/api/plugins/hub-cleanup/restore",
+    "sidebar: 정리 view",
+    "approvals/ files (a notifier plugin may show them as buttons)"
+  ]
+}

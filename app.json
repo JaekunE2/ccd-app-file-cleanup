@@ -1,0 +1,39 @@
+{
+  "id": "hub-cleanup",
+  "name": "File Cleanup",
+  "version": "1.1.0",
+  "description": "Finds duplicate files and old backup versions in the folders you choose, moves them to a two-stage trash inside those folders, and asks before anything that cannot be undone.",
+  "usage": "1. Install, choosing the folders to clean (nothing outside them is scanned or moved).\n2. Restart the hub: a 정리 (Cleanup) entry appears in the sidebar.\n3. Run a scan there. Items that need your OK wait in 승인 대기; restore anything from the trash by part of its path.\n4. Try it first: 'Make test folder' creates a small synthetic folder you can point the app at.",
+  "purpose": "Reclaim disk space without losing work: every move is restorable for weeks, and permanent deletion only happens after an explicit approval.",
+  "requires": {"ccd": ">=1.0.0"},
+  "type": "command",
+  "store": {
+    "tagline": "Duplicates and old versions to a restorable trash, with approvals",
+    "category": "생산성·관리",
+    "icon": "icon.svg",
+    "screenshots": ["screenshots/cleanup.png"]
+  },
+  "hubPlugin": "plugin",
+  "settings": [
+    { "key": "CLEANUP_ROOTS", "label": "Folders to clean", "type": "text", "required": true,
+      "description": "';'-separated folders. Only these are scanned; their trash is <folder>\\.hub-trash." },
+    { "key": "CLEANUP_PROTECT", "label": "Never touch (globs)", "type": "text", "default": "*\\.git\\*;*\\node_modules\\*;*.env;*\\secrets\\*",
+      "description": "';'-separated path globs that are always skipped. ~/.claude, the hub folder and pinned hub outputs are always protected." },
+    { "key": "MIN_AGE_DAYS", "label": "Ignore files newer than (days)", "type": "number", "default": "3" },
+    { "key": "OLD_VERSION_DAYS", "label": "Old backups (.bak, .old, backup_YYYYMMDD) after (days)", "type": "number", "default": "30" },
+    { "key": "STAGE1_DAYS", "label": "Days in the restorable trash", "type": "number", "default": "14" },
+    { "key": "STAGE2_DAYS", "label": "Days in stage 2 before a purge request", "type": "number", "default": "7" },
+    { "key": "AUTO_MOVE_DUPLICATES", "label": "Move exact duplicates without asking", "type": "bool", "default": "0",
+      "description": "Off: duplicates wait for your approval too. Either way they go to the restorable trash first." },
+    { "key": "CLEANUP_SCHEDULE", "label": "Weekly scan", "type": "text", "default": "",
+      "description": "'<weekday 0-6> HH:MM' (0 = Sunday), e.g. '0 03:00'. Empty: only when you press scan." },
+    { "key": "CLEANUP_RULES_FILE", "label": "Advanced rules file", "type": "path", "default": "",
+      "description": "Optional JSON rule list (see README). Rules naming folders outside 'Folders to clean' are dropped." },
+    { "key": "CLEANUP_PYTHON", "label": "Python", "type": "path", "default": "python",
+      "description": "Python 3.9+ (standard library only)." }
+  ],
+  "actions": [
+    { "id": "sandbox", "label": "Make test folder", "kind": "command", "cmd": "node scripts/sandbox.js", "timeoutSec": 60 }
+  ],
+  "session": { "autoMatchCwd": false, "autoPinArtifacts": false }
+}
