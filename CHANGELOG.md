@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+- New 정리 view: summary tiles (approvals waiting, restorable trash, waiting for deletion, last scan and schedule),
+  approval cards that show what is inside as chips with a "무엇이 들었는지 보기" button, content reports rendered as
+  tables, trash grouped per folder, last scan and history folded away, a 설정 button that leads to the app settings.
+- Clearer confirmations: moving to the trash (restorable) vs purging (cannot be undone).
+
 ## 1.2.1
 - Purge reports list each file under its original path from the trash manifest (case kept), also for files inside moved folders.
 

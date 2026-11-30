@@ -1,7 +1,7 @@
 {
   "id": "hub-cleanup",
   "name": "File Cleanup",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Finds duplicates, old backups and (optionally) old files in the folders you choose, writes a report of what kind of data they are, moves them to a two-stage trash inside those folders, and asks before anything that cannot be undone.",
   "usage": "1. Install, choosing the folders to clean (nothing outside them is scanned or moved).\n2. Restart the hub: a 정리 (Cleanup) entry appears in the sidebar.\n3. Run a scan there. Every batch gets a content report (kinds of data, folders, largest files, full list) before it is moved or purged. Items that need your OK wait in 승인 대기; restore anything from the trash by part of its path.\n4. Try it first: 'Make test folder' creates a small synthetic folder you can point the app at.",
   "purpose": "Reclaim disk space without losing work: every move is restorable for weeks, and permanent deletion only happens after an explicit approval.",
