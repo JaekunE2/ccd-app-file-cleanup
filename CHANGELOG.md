@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1
+- Purge reports list each file under its original path from the trash manifest (case kept), also for files inside moved folders.
+
 ## 1.2.0
 - Content report before anything is moved or purged: kinds of data (documents, images, models, data, code …), extensions,
   original folders, largest files and the full list, written to the app's reports folder and linked from the approval

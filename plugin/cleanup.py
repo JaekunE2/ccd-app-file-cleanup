@@ -377,20 +377,22 @@ elif A.cmd == 'preview':
             try: r = json.loads(line)
             except ValueError: continue
             if r.get('op') == 'stage1':
-                reasons[norm(r['dst'].replace(os.sep + 'stage1' + os.sep, os.sep + 'stage2' + os.sep, 1))] = r.get('reason', '')
-    folder = os.path.dirname(root)
+                reasons[norm(r['dst'].replace(os.sep + 'stage1' + os.sep, os.sep + 'stage2' + os.sep, 1))] = (r.get('src', ''), r.get('reason', ''))
+    folder = os.path.dirname(root.rstrip('\\/'))
     entries, days = [], [d for d in (A.days or '').split(',') if re.match(r'^\d{4}-\d{2}-\d{2}$', d)]
     for d in days:
         dd = os.path.join(root, 'stage2', d)
         for r, _, fs in os.walk(dd):
             for f in fs:
                 p = os.path.join(r, f)
-                q, why = norm(p), ''
+                q, hit = norm(p), None
                 while len(q) > len(norm(dd)):
-                    if q in reasons: why = reasons[q]; break
+                    if q in reasons: hit = reasons[q]; break
                     q = os.path.dirname(q)
-                entries.append((os.path.join(folder, os.path.relpath(p, dd)), p, why or '휴지통 %s' % d))
-    desc = describe(entries, lambda _p: folder)
+                # the original path from the manifest (case kept); a file inside a moved folder = that folder + the rest
+                shown = (hit[0] + p[len(q):]) if hit and hit[0] else os.path.join(folder, os.path.relpath(p, dd))
+                entries.append((shown, p, (hit[1] if hit else '') or '휴지통 %s' % d))
+    desc = describe(entries, root_of)
     os.makedirs(A.reports, exist_ok=True)
     md = os.path.join(A.reports, 'purge-%s-%s.md' % (re.sub(r'[^\w.-]+', '_', folder).strip('_')[-60:], TODAY))
     open(md, 'w', encoding='utf-8').write(report_md(
