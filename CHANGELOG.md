@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+- Content report before anything is moved or purged: kinds of data (documents, images, models, data, code …), extensions,
+  original folders, largest files and the full list, written to the app's reports folder and linked from the approval
+  (the approval message says in one line what kind of data it is). The 정리 view shows the reports.
+- New settings: never-delete extensions (a file with one is never moved; a folder holding one is never moved as a whole),
+  old files (patterns + days unchanged, always with approval), duplicates minimum size. Old backups can be turned off (0).
+- Settings are read again before every scan: a change applies from the next run, no hub restart.
+- The 정리 view shows the rules in force. Reports keep the original case of paths.
+
 ## 1.1.0
 - Plugin API v1: routes under /api/plugins/hub-cleanup (old /api/cleanup kept one minor version), own English texts.
 
